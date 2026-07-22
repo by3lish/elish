@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELISH | sys_info</title>
+    <style>
+        :root {
+            --bg-color: #0a0a0a;
+            --text-color: #4af626;
+            --text-dim: #2b8a15;
+            --scanline-color: rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: "Courier New", Courier, monospace;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+            padding: 3rem 2rem;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* CRT Scanline Overlay */
+        body::before {
+            content: "";
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(to bottom, var(--scanline-color) 50%, transparent 50%);
+            background-size: 100% 4px;
+            z-index: 50;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        /* Subtle text glow */
+        h1, p, li, .prompt-text {
+            text-shadow: 0 0 2px rgba(74, 246, 38, 0.4);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--text-color);
+            padding-bottom: 1rem;
+            margin-top: 0;
+            margin-bottom: 2.5rem;
+            display: inline-block;
+            width: 100%;
+            word-break: break-all;
+        }
+
+        .prompt-text {
+            color: var(--text-dim);
+            margin-right: 10px;
+            user-select: none;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 12px;
+            height: 1em;
+            background-color: var(--text-color);
+            vertical-align: text-bottom;
+            margin-left: 8px;
+            animation: blink 1.2s step-end infinite;
+            box-shadow: 0 0 8px var(--text-color);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .section-title {
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            color: var(--text-dim);
+            font-weight: bold;
+        }
+
+        .section-title::before {
+            content: ">> ";
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 0.5rem 2rem;
+            margin: 1.5rem 0;
+            padding: 0;
+        }
+
+        .interests-grid li {
+            list-style-type: none;
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .interests-grid li::before {
+            content: "[*]";
+            position: absolute;
+            left: 0;
+            color: var(--text-dim);
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px dashed var(--text-dim);
+            color: var(--text-color);
+            font-size: 0.9em;
+            text-align: left;
+        }
+
+        .footer-subtext {
+            color: var(--text-dim);
+            margin-top: 0.5rem;
+            display: block;
+        }
+
+        /* Custom text selection */
+        ::selection {
+            background: var(--text-color);
+            color: var(--bg-color);
+        }
+
+        /* Responsive adjustment for the header */
+        @media (max-width: 600px) {
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><span class="prompt-text">guest@sys:~$</span>cat "ELISH.txt"<span class="cursor"></span></h1>
+
+        <p>Software developer and technology enthusiast with a strong interest in understanding how systems work, from low-level computing to modern web technologies. I enjoy exploring the interaction between software and hardware, learning through experimentation, and building a deeper understanding of the tools I use every day.</p>
+        
+        <p>My interests span Linux, open-source software, web development, embedded systems, networking, privacy, operating systems, computer architecture, and retro computing. I appreciate software that is lightweight, transparent, and designed with long-term maintainability in mind.</p>
+        
+        <p>I spend much of my time exploring different operating systems, development environments, and programming languages. Rather than focusing on a single ecosystem, I enjoy understanding the design decisions behind different technologies and comparing their approaches.</p>
+        
+        <p>Minimalism is a recurring theme in how I approach software. I prefer simple solutions over unnecessary complexity, native tools over excessive dependencies, and systems that remain understandable as they grow. Performance, efficiency, and readability are qualities I value in both software and system design.</p>
+        
+        <p>Open source represents more than publicly available code; it encourages learning, collaboration, and transparency. I believe that understanding the software we rely on leads to better engineering and more informed decisions.</p>
+        
+        <p>Linux has become my preferred environment for development and experimentation. I enjoy learning about operating systems, shells, terminals, window managers, system internals, networking, and the software that forms the foundation of modern computing.</p>
+
+        <div class="section-title">grep -i "interests" sys_config</div>
+        <ul class="interests-grid">
+            <li>Linux and Unix-like operating systems</li>
+            <li>Open-source software</li>
+            <li>Web development</li>
+            <li>Embedded systems and microcontrollers</li>
+            <li>Computer architecture</li>
+            <li>Networking</li>
+            <li>Privacy and digital security</li>
+            <li>Retro computing</li>
+            <li>Terminal-based workflows</li>
+            <li>Performance optimization</li>
+            <li>Software design</li>
+            <li>Minimalist user interfaces</li>
+        </ul>
+
+        <p>I enjoy learning by reading documentation, exploring source code, and experimenting with new ideas. Curiosity is the primary motivation behind the technologies I choose to explore.</p>
+        
+        <p>This website exists as a simple introduction rather than a portfolio. It reflects my interests, philosophy, and the areas of computing that continue to inspire me.</p>
+
+        <footer>
+            <span class="prompt-text">guest@sys:~$</span>exit
+            <span class="footer-subtext">[Process completed]</span>
+            <span class="footer-subtext">Connection to server closed.</span>
+        </footer>
+    </div>
+</body>
+</html>
