@@ -3,197 +3,655 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ELISH | sys_info</title>
+    <meta name="description" content="Elish (@by3lish) — Systems tinkerer, kernel & hardware builder, open-source developer.">
+    <title>ELISH.IS-A.DEV // Personal Node</title>
     <style>
         :root {
-            --bg-color: #0a0a0a;
-            --text-color: #4af626;
-            --text-dim: #2b8a15;
-            --scanline-color: rgba(0, 0, 0, 0.3);
+            --bg-void: #050705;
+            --bg-frame: #090d09;
+            --bg-panel: #0d130d;
+            --bg-bar: #121d12;
+            --green: #4af626;
+            --green-mid: #2ea816;
+            --green-dim: #1d630f;
+            --green-soft: #b8f9aa;
+            --border-hard: #2b8a15;
+            --border-dark: #143b0b;
         }
 
         * {
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: "Courier New", Courier, monospace;
-            font-size: 16px;
-            line-height: 1.6;
             margin: 0;
-            padding: 3rem 2rem;
+            padding: 20px 12px 40px;
+            background-color: var(--bg-void);
+            background-image:
+                radial-gradient(var(--border-dark) 1px, transparent 1px),
+                radial-gradient(#0b170b 1px, var(--bg-void) 1px);
+            background-size: 16px 16px;
+            background-position: 0 0, 8px 8px;
+            color: var(--green-soft);
+            font-family: "Courier New", Courier, "Lucida Console", monospace;
+            font-size: 14px;
+            line-height: 1.55;
+        }
+
+        ::selection {
+            background: var(--green);
+            color: var(--bg-void);
+        }
+
+        a {
+            color: var(--green);
+            text-decoration: none;
+        }
+
+        a:hover {
+            background: var(--green);
+            color: var(--bg-void);
+        }
+
+        /* Main Y2K Centered Frame */
+        .page-frame {
+            max-width: 780px;
+            margin: 0 auto;
+            background: var(--bg-frame);
+            border: 3px double var(--border-hard);
+            box-shadow: 0 0 24px rgba(74, 246, 38, 0.08);
+        }
+
+        /* Top Window / Node Bar */
+        .top-strip {
+            background: var(--bg-bar);
+            border-bottom: 1px solid var(--border-hard);
+            padding: 5px 10px;
             display: flex;
-            justify-content: center;
-            position: relative;
-            min-height: 100vh;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--green);
+            letter-spacing: 0.5px;
         }
 
-        /* CRT Scanline Overlay */
-        body::before {
-            content: "";
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background: linear-gradient(to bottom, var(--scanline-color) 50%, transparent 50%);
-            background-size: 100% 4px;
-            z-index: 50;
-            pointer-events: none;
-        }
-
-        .container {
-            max-width: 850px;
-            width: 100%;
-            z-index: 10;
-        }
-
-        /* Subtle text glow */
-        h1, p, li, .prompt-text {
-            text-shadow: 0 0 2px rgba(74, 246, 38, 0.4);
-        }
-
-        h1 {
-            font-size: 2.2rem;
-            border-bottom: 2px solid var(--text-color);
-            padding-bottom: 1rem;
-            margin-top: 0;
-            margin-bottom: 2.5rem;
+        .status-dot {
             display: inline-block;
-            width: 100%;
-            word-break: break-all;
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            box-shadow: 0 0 6px var(--green);
+            margin-right: 6px;
+            animation: pulse 1.8s steps(2, start) infinite;
         }
 
-        .prompt-text {
-            color: var(--text-dim);
-            margin-right: 10px;
-            user-select: none;
+        @keyframes pulse {
+            50% { opacity: 0.25; }
         }
 
-        .cursor {
-            display: inline-block;
-            width: 12px;
-            height: 1em;
-            background-color: var(--text-color);
-            vertical-align: text-bottom;
-            margin-left: 8px;
-            animation: blink 1.2s step-end infinite;
-            box-shadow: 0 0 8px var(--text-color);
+        /* Header Banner */
+        .hero-banner {
+            padding: 16px;
+            border-bottom: 1px dashed var(--border-hard);
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 14px;
+            align-items: center;
         }
 
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
+        .site-title {
+            margin: 0;
+            font-size: 24px;
+            color: var(--green);
+            letter-spacing: 1px;
+            text-shadow: 0 0 6px rgba(74, 246, 38, 0.45);
         }
 
-        p {
-            margin-bottom: 1.5rem;
-            text-align: justify;
+        .site-sub {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: var(--green-mid);
         }
 
-        .section-title {
-            margin-top: 3rem;
-            margin-bottom: 1rem;
-            color: var(--text-dim);
+        .spec-box {
+            border: 1px solid var(--border-hard);
+            background: var(--bg-panel);
+            font-size: 11px;
+            border-collapse: collapse;
+        }
+
+        .spec-box td {
+            padding: 3px 8px;
+            border: 1px solid var(--border-dark);
+        }
+
+        .spec-box td:first-child {
+            color: var(--green-mid);
             font-weight: bold;
         }
 
-        .section-title::before {
-            content: ">> ";
+        .spec-box td:last-child {
+            color: var(--green);
         }
 
-        .interests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 0.5rem 2rem;
-            margin: 1.5rem 0;
+        /* Y2K Scrolling Ticker */
+        .ticker-wrap {
+            overflow: hidden;
+            background: #070b07;
+            border-bottom: 1px solid var(--border-hard);
+            padding: 4px 0;
+            white-space: nowrap;
+            font-size: 12px;
+            color: var(--green);
+        }
+
+        .ticker-track {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 26s linear infinite;
+        }
+
+        .ticker-wrap:hover .ticker-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes marquee {
+            0%   { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ticker-track {
+                animation: none;
+                padding-left: 10px;
+            }
+        }
+
+        /* Navigation Bar */
+        .nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 8px 14px;
+            background: var(--bg-panel);
+            border-bottom: 2px ridge var(--border-hard);
+            font-size: 13px;
+        }
+
+        .nav-bar a {
+            padding: 2px 8px;
+            border: 1px solid var(--border-dark);
+            background: var(--bg-frame);
+        }
+
+        .nav-bar a:hover {
+            border-color: var(--green);
+        }
+
+        /* Main Content Area */
+        main {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .module {
+            border: 1px solid var(--border-hard);
+            background: var(--bg-panel);
+        }
+
+        .module-head {
+            background: var(--bg-bar);
+            border-bottom: 1px solid var(--border-hard);
+            padding: 5px 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--green);
+        }
+
+        .module-tag {
+            font-size: 11px;
+            font-weight: normal;
+            color: var(--green-mid);
+        }
+
+        .module-body {
+            padding: 12px 14px;
+        }
+
+        .module-body p {
+            margin: 0 0 10px;
+        }
+
+        .module-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .l10n-callout {
+            margin-top: 10px;
+            padding: 8px 10px;
+            border-left: 3px solid var(--green);
+            background: #0a100a;
+            font-size: 13px;
+        }
+
+        .l10n-callout strong {
+            color: var(--green);
+        }
+
+        /* /now Table */
+        .now-list {
+            list-style: none;
+            margin: 0;
             padding: 0;
         }
 
-        .interests-grid li {
-            list-style-type: none;
-            position: relative;
-            padding-left: 25px;
+        .now-list li {
+            padding: 6px 0;
+            border-bottom: 1px dashed var(--border-dark);
+            display: flex;
+            gap: 10px;
+            align-items: baseline;
         }
 
-        .interests-grid li::before {
-            content: "[*]";
-            position: absolute;
-            left: 0;
-            color: var(--text-dim);
+        .now-list li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
         }
 
-        footer {
-            margin-top: 4rem;
-            padding-top: 2rem;
-            border-top: 1px dashed var(--text-dim);
-            color: var(--text-color);
-            font-size: 0.9em;
-            text-align: left;
+        .now-list li:first-child {
+            padding-top: 0;
         }
 
-        .footer-subtext {
-            color: var(--text-dim);
-            margin-top: 0.5rem;
+        .state-pill {
+            color: var(--green);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        /* Featured Projects 2x2 Grid */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .project-card {
+            border: 1px solid var(--border-hard);
+            background: var(--bg-frame);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-top {
+            background: #0f190f;
+            border-bottom: 1px solid var(--border-dark);
+            padding: 5px 9px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-name {
+            font-weight: bold;
+            color: var(--green);
+            font-size: 14px;
+        }
+
+        .project-link {
+            font-size: 12px;
+            border: 1px solid var(--border-hard);
+            padding: 0 5px;
+        }
+
+        .project-desc {
+            padding: 9px;
+            margin: 0;
+            font-size: 13px;
+            color: var(--green-soft);
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            padding: 6px 9px;
+            border-top: 1px dashed var(--border-dark);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--green-mid);
+        }
+
+        /* PGP Module */
+        .pgp-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+
+        .fingerprint {
+            color: var(--green);
+            word-break: break-all;
+        }
+
+        .retro-btn {
+            background: var(--bg-bar);
+            color: var(--green);
+            border: 1px solid var(--green);
+            font-family: inherit;
+            font-size: 12px;
+            padding: 3px 9px;
+            cursor: pointer;
+        }
+
+        .retro-btn:hover {
+            background: var(--green);
+            color: var(--bg-void);
+        }
+
+        .pgp-block {
+            margin: 0;
+            padding: 10px;
+            background: #050805;
+            border: 1px inset var(--border-dark);
+            color: var(--green-mid);
+            font-size: 11px;
+            line-height: 1.4;
+            max-height: 185px;
+            overflow: auto;
+            white-space: pre;
+        }
+
+        /* Contact & 88x31 Footer */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .contact-item {
+            border: 1px solid var(--border-hard);
+            background: var(--bg-frame);
+            padding: 5px 10px;
+            font-size: 13px;
+        }
+
+        .badges-footer {
+            border-top: 2px ridge var(--border-hard);
+            background: var(--bg-panel);
+            padding: 12px 14px;
+            text-align: center;
+        }
+
+        .badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .badges-row img {
+            width: 88px;
+            height: 31px;
+            image-rendering: pixelated;
+            border: 1px solid var(--border-dark);
             display: block;
         }
 
-        /* Custom text selection */
-        ::selection {
-            background: var(--text-color);
-            color: var(--bg-color);
+        .copyright {
+            font-size: 11px;
+            color: var(--green-mid);
         }
 
-        /* Responsive adjustment for the header */
-        @media (max-width: 600px) {
-            h1 { font-size: 1.5rem; }
+        @media (max-width: 640px) {
+            .hero-banner {
+                grid-template-columns: 1fr;
+            }
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1><span class="prompt-text">guest@sys:~$</span>cat "ELISH.txt"<span class="cursor"></span></h1>
+    <div class="page-frame">
+        <div class="top-strip">
+            <div><span class="status-dot"></span>NODE: <strong>elish.is-a.dev</strong></div>
+            <div>MODE: RAW_HTML // DEPS: 0</div>
+        </div>
 
-        <p>Software developer and technology enthusiast with a strong interest in understanding how systems work, from low-level computing to modern web technologies. I enjoy exploring the interaction between software and hardware, learning through experimentation, and building a deeper understanding of the tools I use every day.</p>
-        
-        <p>My interests span Linux, open-source software, web development, embedded systems, networking, privacy, operating systems, computer architecture, and retro computing. I appreciate software that is lightweight, transparent, and designed with long-term maintainability in mind.</p>
-        
-        <p>I spend much of my time exploring different operating systems, development environments, and programming languages. Rather than focusing on a single ecosystem, I enjoy understanding the design decisions behind different technologies and comparing their approaches.</p>
-        
-        <p>Minimalism is a recurring theme in how I approach software. I prefer simple solutions over unnecessary complexity, native tools over excessive dependencies, and systems that remain understandable as they grow. Performance, efficiency, and readability are qualities I value in both software and system design.</p>
-        
-        <p>Open source represents more than publicly available code; it encourages learning, collaboration, and transparency. I believe that understanding the software we rely on leads to better engineering and more informed decisions.</p>
-        
-        <p>Linux has become my preferred environment for development and experimentation. I enjoy learning about operating systems, shells, terminals, window managers, system internals, networking, and the software that forms the foundation of modern computing.</p>
+        <header class="hero-banner">
+            <div>
+                <h1 class="site-title">ELISH (@by3lish)</h1>
+                <p class="site-sub">&gt; kernel tinkering, embedded hardware, zero-bloat software</p>
+            </div>
+            <table class="spec-box" aria-label="Node specifications">
+                <tr><td>ARCH</td><td>x86_64 / ARM</td></tr>
+                <tr><td>OS</td><td>Linux / BSD</td></tr>
+                <tr><td>L10N</td><td>en &lt;-&gt; az</td></tr>
+            </table>
+        </header>
 
-        <div class="section-title">grep -i "interests" sys_config</div>
-        <ul class="interests-grid">
-            <li>Linux and Unix-like operating systems</li>
-            <li>Open-source software</li>
-            <li>Web development</li>
-            <li>Embedded systems and microcontrollers</li>
-            <li>Computer architecture</li>
-            <li>Networking</li>
-            <li>Privacy and digital security</li>
-            <li>Retro computing</li>
-            <li>Terminal-based workflows</li>
-            <li>Performance optimization</li>
-            <li>Software design</li>
-            <li>Minimalist user interfaces</li>
-        </ul>
+        <div class="ticker-wrap" aria-hidden="true">
+            <div class="ticker-track">
+                +++ WELCOME TO ELISH'S CORNER OF THE WEB +++ LINUX KERNEL MODULES // EMBEDDED HARDWARE // CLI UTILITIES // OPEN-SOURCE AZERBAIJANI LOCALIZATION +++ NO FRAMEWORKS, NO BLOAT +++
+            </div>
+        </div>
 
-        <p>I enjoy learning by reading documentation, exploring source code, and experimenting with new ideas. Curiosity is the primary motivation behind the technologies I choose to explore.</p>
-        
-        <p>This website exists as a simple introduction rather than a portfolio. It reflects my interests, philosophy, and the areas of computing that continue to inspire me.</p>
+        <nav class="nav-bar" aria-label="Section navigation">
+            <a href="#about">[01] about.nfo</a>
+            <a href="#now">[02] /now</a>
+            <a href="#projects">[03] builds</a>
+            <a href="#pgp">[04] pgp.asc</a>
+            <a href="#contact">[05] contact</a>
+        </nav>
 
-        <footer>
-            <span class="prompt-text">guest@sys:~$</span>exit
-            <span class="footer-subtext">[Process completed]</span>
-            <span class="footer-subtext">Connection to server closed.</span>
+        <main>
+            <!-- 01: ABOUT -->
+            <section id="about" class="module">
+                <div class="module-head">
+                    <span>:: 01 // ABOUT.NFO</span>
+                    <span class="module-tag">[SYS_PROFILE]</span>
+                </div>
+                <div class="module-body">
+                    <p>
+                        Systems tinkerer and software developer focused on how computing works from the kernel and hardware layer up to modern mobile and web tools. I favor simple solutions over unnecessary abstraction, native tools over heavy dependencies, and software that stays transparent and fast.
+                    </p>
+                    <div class="l10n-callout">
+                        <strong>[OPEN-SOURCE L10N]</strong> Contributing Azerbaijani interface and documentation translations to open-source projects so native tools remain accessible across languages.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 02: /NOW -->
+            <section id="now" class="module">
+                <div class="module-head">
+                    <span>:: 02 // /NOW</span>
+                    <span class="module-tag">UPDATED: 2026-12</span>
+                </div>
+                <div class="module-body">
+                    <ul class="now-list">
+                        <li>
+                            <span class="state-pill">[BUILDING]</span>
+                            <span>Stripping Linux down to minimal custom kernel builds and lightweight bootable images.</span>
+                        </li>
+                        <li>
+                            <span class="state-pill">[WIRING]</span>
+                            <span>Prototyping microcontroller builds and small display/audio interfaces on bare hardware.</span>
+                        </li>
+                        <li>
+                            <span class="state-pill">[SHIPPING]</span>
+                            <span>Maintaining focused, dependency-light CLI tools and iOS utilities like <strong>swipe-clean</strong>.</span>
+                        </li>
+                        <li>
+                            <span class="state-pill">[TRANSLATING]</span>
+                            <span>Localizing open-source software interfaces and documentation into Azerbaijani.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 03: FEATURED PROJECTS -->
+            <section id="projects" class="module">
+                <div class="module-head">
+                    <span>:: 03 // FEATURED_BUILDS (4)</span>
+                    <span class="module-tag">[GIT_REPOS]</span>
+                </div>
+                <div class="module-body">
+                    <div class="projects-grid">
+                        <article class="project-card">
+                            <div class="project-top">
+                                <span class="project-name">usblogmaster</span>
+                                <a class="project-link" href="https://github.com/by3lish/usblogmaster" target="_blank" rel="noopener">SRC ↗</a>
+                            </div>
+                            <p class="project-desc">
+                                USB Device Logger — A Linux kernel module that logs USB device insertions and removals, capturing device details and timestamps to a specified file.
+                            </p>
+                            <div class="project-tags">
+                                <span>[Linux]</span>
+                                <span>[Kernel]</span>
+                                <span>[CLI]</span>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-top">
+                                <span class="project-name">swipe-clean</span>
+                                <a class="project-link" href="https://github.com/by3lish/swipe-clean" target="_blank" rel="noopener">SRC ↗</a>
+                            </div>
+                            <p class="project-desc">
+                                Free, open-source iOS gallery cleaner built with Flutter—swipe left to trash clutter, swipe right to keep your best memories.
+                            </p>
+                            <div class="project-tags">
+                                <span>[Flutter]</span>
+                                <span>[Dart]</span>
+                                <span>[iOS]</span>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-top">
+                                <span class="project-name">wifi_qr</span>
+                                <a class="project-link" href="https://github.com/by3lish/wifiqrgen" target="_blank" rel="noopener">SRC ↗</a>
+                            </div>
+                            <p class="project-desc">
+                                A fast Rust CLI tool to generate terminal QR codes for saved Wi-Fi networks—scan and connect without typing passwords.
+                            </p>
+                            <div class="project-tags">
+                                <span>[Rust]</span>
+                                <span>[Linux]</span>
+                                <span>[CLI]</span>
+                            </div>
+                        </article>
+
+                        <article class="project-card">
+                            <div class="project-top">
+                                <span class="project-name">kedu</span>
+                                <a class="project-link" href="https://github.com/by3lish/kedu" target="_blank" rel="noopener">SRC ↗</a>
+                            </div>
+                            <p class="project-desc">
+                                A minimalist, cross-platform Flutter app that fetches and displays random cat images on demand using the Cataas API. 🐱
+                            </p>
+                            <div class="project-tags">
+                                <span>[iOS]</span>
+                                <span>[Flutter]</span>
+                                <span>[App]</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 04: PGP PUBLIC KEY -->
+            <section id="pgp" class="module">
+                <div class="module-head">
+                    <span>:: 04 // PGP_KEY.ASC</span>
+                    <span class="module-tag">[ED25519 // EXP: 2028-12-12]</span>
+                </div>
+                <div class="module-body">
+                    <div class="pgp-toolbar">
+                        <div>
+                            FPR: <code class="fingerprint" id="pgp-fpr">A49A 35BC FB43 AD50 E578  D412 71D5 96A2 DFBA 7782</code>
+                        </div>
+                        <button class="retro-btn" type="button" id="copy-pgp-btn" onclick="copyPgp()">[ COPY KEY ]</button>
+                    </div>
+                    <pre class="pgp-block" id="pgp-key">-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+mDMEax8UBhYJKwYBBAHaRw8BAQdAX/BzDgEh1FSAMdY+kEbEdtql7PTur0gjV1CN
+KdJijky0GkVsaXNoIDxieWVsaXNoNkBnbWFpbC5jb20+iJYEExYKAD4WIQSkmjW8
++0OtUOV41BJx1Zai37p3ggUCax8UBgIbAwUJA8JnAAULCQgHAgYVCgkICwIEFgID
+AQIeAQIXgAAKCRBx1Zai37p3giuYAQC1RMQCB4NlVHC7o/x4A0KN0zYZZjmJeWGE
+6a8ram3IOAEApFRcSjNbKQPfxDMgJfwkDbTfthJJkFcWQaKj7jF1ywq4OARrHxQG
+EgorBgEEAZdVAQUBAQdAqprH3/+c/sqey90CbyHlI3iV+QAmPPcrwJd8jkUYmTMD
+AQgHiH4EGBYKACYWIQSkmjW8+0OtUOV41BJx1Zai37p3ggUCax8UBgIbDAUJA8Jn
+AAAKCRBx1Zai37p3gtVXAQDU6NB0e4KxgsgESdWA5vPgpUmZwFy9jp/1NnJdl08s
+8AD/YejPmC5owXPz7ezVyImaqiO3gnIK1JtjDFYvQoZduQg=
+=O+Ez
+-----END PGP PUBLIC KEY BLOCK-----</pre>
+                </div>
+            </section>
+
+            <!-- 05: CONTACT -->
+            <section id="contact" class="module">
+                <div class="module-head">
+                    <span>:: 05 // DIRECT_UPLINK</span>
+                    <span class="module-tag">[PING_ME]</span>
+                </div>
+                <div class="module-body">
+                    <div class="contact-row">
+                        <div class="contact-item">
+                            GITHUB: <a href="https://github.com/by3lish" target="_blank" rel="noopener">github.com/by3lish</a>
+                        </div>
+                        <div class="contact-item">
+                            EMAIL: <a href="mailto:byelish6@gmail.com">byelish6@gmail.com</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 88x31 WEB BADGES FOOTER -->
+        <footer class="badges-footer">
+            <div class="badges-row">
+                <a href="https://elish.is-a.dev" title="elish.is-a.dev">
+                    <img alt="ELISH 88x31" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='88' height='31'><rect width='88' height='31' fill='%23070b07'/><rect x='1' y='1' width='86' height='29' fill='none' stroke='%234af626' stroke-width='2'/><text x='44' y='14' fill='%234af626' font-family='monospace' font-size='10' font-weight='bold' text-anchor='middle'>ELISH</text><text x='44' y='25' fill='%23b8f9aa' font-family='monospace' font-size='8' text-anchor='middle'>.IS-A.DEV</text></svg>">
+                </a>
+                <img alt="LINUX INSIDE" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='88' height='31'><rect width='88' height='31' fill='%230d150d'/><rect x='1' y='1' width='86' height='29' fill='none' stroke='%232b8a15' stroke-width='2'/><rect x='4' y='4' width='22' height='23' fill='%234af626'/><text x='15' y='19' fill='%23050705' font-family='monospace' font-size='10' font-weight='bold' text-anchor='middle'>&gt;_</text><text x='57' y='14' fill='%234af626' font-family='monospace' font-size='9' font-weight='bold' text-anchor='middle'>LINUX</text><text x='57' y='24' fill='%23b8f9aa' font-family='monospace' font-size='8' text-anchor='middle'>POWERED</text></svg>">
+                <img alt="OPEN SOURCE" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='88' height='31'><rect width='88' height='31' fill='%23070b07'/><rect x='1' y='1' width='86' height='29' fill='none' stroke='%232b8a15' stroke-width='2'/><text x='44' y='14' fill='%234af626' font-family='monospace' font-size='9' font-weight='bold' text-anchor='middle'>OPEN</text><text x='44' y='24' fill='%23b8f9aa' font-family='monospace' font-size='9' text-anchor='middle'>SOURCE</text></svg>">
+                <img alt="ZERO BLOAT" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='88' height='31'><rect width='88' height='31' fill='%23121d12'/><rect x='1' y='1' width='86' height='29' fill='none' stroke='%234af626' stroke-width='1'/><text x='44' y='14' fill='%234af626' font-family='monospace' font-size='9' font-weight='bold' text-anchor='middle'>ZERO BLOAT</text><text x='44' y='24' fill='%23b8f9aa' font-family='monospace' font-size='8' text-anchor='middle'>NO FRAMEWORKS</text></svg>">
+                <img alt="UTF-8 READY" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='88' height='31'><rect width='88' height='31' fill='%23070b07'/><rect x='1' y='1' width='86' height='29' fill='none' stroke='%232b8a15' stroke-width='2'/><text x='44' y='14' fill='%234af626' font-family='monospace' font-size='9' font-weight='bold' text-anchor='middle'>UTF-8</text><text x='44' y='24' fill='%23b8f9aa' font-family='monospace' font-size='8' text-anchor='middle'>AZ // EN</text></svg>">
+            </div>
+            <div class="copyright">
+                HAND-CODED HTML/CSS &middot; NO TRACKERS &middot; BY3LISH
+            </div>
         </footer>
     </div>
+
+    <script>
+        function copyPgp() {
+            const keyText = document.getElementById('pgp-key').textContent;
+            const btn = document.getElementById('copy-pgp-btn');
+            if (!navigator.clipboard) return;
+            navigator.clipboard.writeText(keyText).then(() => {
+                btn.textContent = '[ COPIED! ]';
+                setTimeout(() => { btn.textContent = '[ COPY KEY ]'; }, 1800);
+            });
+        }
+    </script>
 </body>
 </html>
